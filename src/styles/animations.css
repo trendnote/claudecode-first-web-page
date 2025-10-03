@@ -1,0 +1,177 @@
+.dancing-cat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  padding: 2rem;
+}
+
+.title {
+  font-size: 3rem;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  margin: 0;
+  animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.cat-wrapper {
+  width: 250px;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.cat-image {
+  width: 180px;
+  height: 180px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.cat-wrapper.dancing .cat-image {
+  animation: catDance 2s ease-in-out infinite;
+}
+
+@keyframes catDance {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  10% {
+    transform: translateY(-20px) rotate(-5deg) scale(1.05);
+  }
+  20% {
+    transform: translateY(-10px) rotate(5deg) scale(1.1);
+  }
+  30% {
+    transform: translateY(-25px) rotate(-8deg) scale(1.08);
+  }
+  40% {
+    transform: translateY(-15px) rotate(8deg) scale(1.12);
+  }
+  50% {
+    transform: translateY(-30px) rotate(0deg) scale(1.15);
+  }
+  60% {
+    transform: translateY(-15px) rotate(-8deg) scale(1.12);
+  }
+  70% {
+    transform: translateY(-25px) rotate(8deg) scale(1.08);
+  }
+  80% {
+    transform: translateY(-10px) rotate(-5deg) scale(1.1);
+  }
+  90% {
+    transform: translateY(-20px) rotate(5deg) scale(1.05);
+  }
+}
+
+.control-button {
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.control-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.control-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.control-button:focus {
+  outline: 3px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 3px;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .cat-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+
+  .cat-image {
+    width: 140px;
+    height: 140px;
+  }
+
+  .control-button {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .cat-wrapper {
+    width: 160px;
+    height: 160px;
+  }
+
+  .cat-image {
+    width: 110px;
+    height: 110px;
+  }
+
+  .control-button {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .dancing-cat-container {
+    gap: 2rem;
+  }
+}
+
+/* 터치 디바이스 최적화 */
+@media (hover: none) and (pointer: coarse) {
+  .control-button:hover {
+    transform: none;
+  }
+
+  .control-button:active {
+    transform: scale(0.95);
+  }
+}
+
+/* GPU 가속 최적화 */
+.cat-wrapper.dancing .cat-image {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
